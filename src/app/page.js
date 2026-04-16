@@ -1,5 +1,16 @@
-import Image from "next/image";
+import Button_search from "../components/Button";
+import BreedList from "../components/BreedList";
+import { Suspense } from "react";
 
-export default function Page() {
-  return <Image src="https://placecats.com/neo/300/200" alt="Picture of the author" width={500} height={500} />;
+export default function Page({ searchParams }) {
+  return (
+    <div>
+      <Button_search />
+      <div className="grid grid-cols-2 ">
+        <Suspense fallback={<div>Loading dogs...</div>}>
+          <BreedList searchParams={searchParams} />
+        </Suspense>
+      </div>
+    </div>
+  );
 }
